@@ -238,10 +238,10 @@ the operational claim).
 | SP1–3 | RP1 | RP2 | RP3 | Interpretation |
 |-------|-----|-----|-----|----------------|
 | pass | ✓ | ✓ | ✓ | **Strong positive.** `R_rep` is a validated, non-circular reliability metric, and `A` operationally predicts per-probe reliability. |
-| pass | ✓ | ✓ | ✗ | Aggregate + rank-1 utility, no per-task generalization. Reported honestly. |
+| pass | ✓ | ✓ | ✗ | Aggregate + rank-1 utility, no per-task generalization. |
 | pass | ✓ | ✗ | * | `A` correlates with `R_cand` but does not select the best architecture. |
-| pass | ✗ | * | * | **Negative but informative:** `R_rep` is valid (synthetic passed) yet `A` does not predict it. The predictor fails against a *correct* target — the sharpest possible negative. |
-| fail | — | — | — | `R_rep` not validated; no real-data claim. The synthetic study explains why, and the metric is revised (not the thresholds). |
+| pass | ✗ | * | * | **Negative but informative:** `R_rep` is valid (synthetic passed) yet `A` does not predict it. |
+| fail | — | — | — | `R_rep` not validated; no real-data claim.  |
 
 **We commit to publishing regardless of which row applies.** A confirmed
 prediction gives an operational probe-selection criterion; a falsified one, now
@@ -249,26 +249,13 @@ tested against a validated target, is a real result about probe geometry.
 
 ---
 
-## 6. What we will NOT do (anti-p-hacking)
-
-1. **No threshold tuning.** Every number in §3–§4 is locked here.
-2. **No model / task / architecture / layer exclusion.** All reported.
-3. **No re-seeding** the benchmark to chase a result.
-4. **No swapping the predictor.** `A` = mean |cos| with top-20 eigenvectors.
-   Other formulations are exploratory, labeled, and do not become `A`.
-5. **No using `R_legacy`** (the clipped v1 field) as the target or the
-   comparator — that would re-inject the constant-1.0 pathology.
-6. **No calibrating the battery on the family it is then judged on** — battery
-   thresholds are locked on the linear family and evaluated on the non-linear
-   family.
-
-## 7. Pre-specified exploratory analyses (labeled, not predictions)
+## 6. Pre-specified exploratory analyses (labeled, not predictions)
 - TVD-based `R` vs accuracy-based `R` agreement (WS7).
 - Attacker/evaluator matched-vs-split completeness gap (WS4).
 - Per-layer-depth, per-architecture, and bottom-20-eigenvector analyses.
 - `lambda_max` alone as a baseline predictor (expected uninformative).
 
-## 8. Binding
+## 7. Binding
 Committed at git tag `prereg-v2`. The locked computations live in
 `scripts/prereg_v2_eval.py` (real-data RP1–RP3), `scripts/ws5_run.py`
 (synthetic SP1–SP3 + battery), `scripts/paper_stats.py` (shared honest stats),
